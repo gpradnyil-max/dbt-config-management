@@ -1,0 +1,277 @@
+# dbt Project Configuration
+# Supports 50+ BigQuery sources across multiple projects/datasets
+# and 10+ logical environments (DEV, UAT, CDEV variants)
+# Each environment has 5 dataset types: INTERNAL, INTERFACE, ANALYSIS, TEST, EXTERNAL
+
+name: 'multi_source_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'multi_source_analytics'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Environment-aware variables
+vars:
+  # Environment identifier - set via CLI: --vars '{env: dev1}'
+  env: 'dev1'
+
+  # ============================================================
+  # DATASET TYPE DEFINITIONS
+  # ============================================================
+  # Each environment has these 5 dataset types:
+  #   - INTERNAL:   Raw staging, intermediate transformations
+  #   - INTERFACE:  Data contracts, shared data products
+  #   - ANALYSIS:   Business marts, reporting, analytics
+  #   - TEST:       Testing schemas, data quality
+  #   - EXTERNAL:   External-facing data, exports, APIs
+  dataset_types:
+    - internal
+    - interface
+    - analysis
+    - test
+    - external
+
+  # ============================================================
+  # ENVIRONMENT DEFINITIONS
+  # ============================================================
+  environments:
+    # ----------------------------------------------------------
+    # DEVELOPMENT ENVIRONMENTS
+    # ----------------------------------------------------------
+    dev1:
+      project_id: 'mycompany-dev-001'
+      env_prefix: 'dev1'
+      gcs_bucket: 'gs://mycompany-dev1-data'
+      datasets:
+        internal: 'dev1_internal'
+        interface: 'dev1_interface'
+        analysis: 'dev1_analysis'
+        test: 'dev1_test'
+        external: 'dev1_external'
+      source_project_overrides: {}
+
+    dev2:
+      project_id: 'mycompany-dev-002'
+      env_prefix: 'dev2'
+      gcs_bucket: 'gs://mycompany-dev2-data'
+      datasets:
+        internal: 'dev2_internal'
+        interface: 'dev2_interface'
+        analysis: 'dev2_analysis'
+        test: 'dev2_test'
+        external: 'dev2_external'
+      source_project_overrides: {}
+
+    dev3:
+      project_id: 'mycompany-dev-003'
+      env_prefix: 'dev3'
+      gcs_bucket: 'gs://mycompany-dev3-data'
+      datasets:
+        internal: 'dev3_internal'
+        interface: 'dev3_interface'
+        analysis: 'dev3_analysis'
+        test: 'dev3_test'
+        external: 'dev3_external'
+      source_project_overrides: {}
+
+    # ----------------------------------------------------------
+    # UAT ENVIRONMENTS
+    # ----------------------------------------------------------
+    uat1:
+      project_id: 'mycompany-uat-001'
+      env_prefix: 'uat1'
+      gcs_bucket: 'gs://mycompany-uat1-data'
+      datasets:
+        internal: 'uat1_internal'
+        interface: 'uat1_interface'
+        analysis: 'uat1_analysis'
+        test: 'uat1_test'
+        external: 'uat1_external'
+      source_project_overrides:
+        finance_project: 'mycompany-finance-uat'
+        crm_project: 'mycompany-crm-uat'
+
+    uat2:
+      project_id: 'mycompany-uat-002'
+      env_prefix: 'uat2'
+      gcs_bucket: 'gs://mycompany-uat2-data'
+      datasets:
+        internal: 'uat2_internal'
+        interface: 'uat2_interface'
+        analysis: 'uat2_analysis'
+        test: 'uat2_test'
+        external: 'uat2_external'
+      source_project_overrides:
+        finance_project: 'mycompany-finance-uat'
+        crm_project: 'mycompany-crm-uat'
+
+    uat3:
+      project_id: 'mycompany-uat-003'
+      env_prefix: 'uat3'
+      gcs_bucket: 'gs://mycompany-uat3-data'
+      datasets:
+        internal: 'uat3_internal'
+        interface: 'uat3_interface'
+        analysis: 'uat3_analysis'
+        test: 'uat3_test'
+        external: 'uat3_external'
+      source_project_overrides:
+        finance_project: 'mycompany-finance-uat'
+
+    # ----------------------------------------------------------
+    # CONTINUOUS DEVELOPMENT ENVIRONMENTS
+    # ----------------------------------------------------------
+    cdev1:
+      project_id: 'mycompany-cdev-001'
+      env_prefix: 'cdev1'
+      gcs_bucket: 'gs://mycompany-cdev1-data'
+      datasets:
+        internal: 'cdev1_internal'
+        interface: 'cdev1_interface'
+        analysis: 'cdev1_analysis'
+        test: 'cdev1_test'
+        external: 'cdev1_external'
+      source_project_overrides: {}
+
+    cdev2:
+      project_id: 'mycompany-cdev-002'
+      env_prefix: 'cdev2'
+      gcs_bucket: 'gs://mycompany-cdev2-data'
+      datasets:
+        internal: 'cdev2_internal'
+        interface: 'cdev2_interface'
+        analysis: 'cdev2_analysis'
+        test: 'cdev2_test'
+        external: 'cdev2_external'
+      source_project_overrides: {}
+
+    cdev3:
+      project_id: 'mycompany-cdev-003'
+      env_prefix: 'cdev3'
+      gcs_bucket: 'gs://mycompany-cdev3-data'
+      datasets:
+        internal: 'cdev3_internal'
+        interface: 'cdev3_interface'
+        analysis: 'cdev3_analysis'
+        test: 'cdev3_test'
+        external: 'cdev3_external'
+      source_project_overrides: {}
+
+    # ----------------------------------------------------------
+    # PRODUCTION ENVIRONMENT
+    # ----------------------------------------------------------
+    prod:
+      project_id: 'mycompany-prod-001'
+      env_prefix: 'prod'
+      gcs_bucket: 'gs://mycompany-prod-data'
+      datasets:
+        internal: 'prod_internal'
+        interface: 'prod_interface'
+        analysis: 'prod_analysis'
+        test: 'prod_test'
+        external: 'prod_external'
+      source_project_overrides:
+        finance_project: 'mycompany-finance-prod'
+        crm_project: 'mycompany-crm-prod'
+        marketing_project: 'mycompany-marketing-prod'
+        operations_project: 'mycompany-ops-prod'
+
+  # ============================================================
+  # SOURCE PROJECT MAPPINGS (Default - can be overridden per env)
+  # ============================================================
+  source_projects:
+    # Finance Domain
+    finance_project: 'mycompany-finance-dev'
+    finance_dataset: 'finance_raw'
+
+    # CRM Domain
+    crm_project: 'mycompany-crm-dev'
+    crm_dataset: 'salesforce_raw'
+
+    # Marketing Domain
+    marketing_project: 'mycompany-marketing-dev'
+    marketing_dataset: 'marketing_raw'
+
+    # Operations Domain
+    operations_project: 'mycompany-ops-dev'
+    operations_dataset: 'operations_raw'
+
+    # Data Lake
+    datalake_project: 'mycompany-datalake-dev'
+    datalake_dataset: 'ingested'
+
+    # External Data
+    external_project: 'mycompany-external-dev'
+    external_dataset: 'third_party'
+
+    # Analytics
+    analytics_project: 'mycompany-analytics-dev'
+    analytics_dataset: 'reporting'
+
+# ============================================================
+# MODEL CONFIGURATIONS
+# ============================================================
+# Models are assigned to specific dataset types based on their layer
+
+models:
+  multi_source_analytics:
+    +materialized: view
+
+    # STAGING → INTERNAL dataset
+    staging:
+      +materialized: view
+      +dataset_type: internal
+      +schema: 'staging'
+
+    # INTERMEDIATE → INTERNAL dataset
+    intermediate:
+      +materialized: table
+      +dataset_type: internal
+      +schema: 'intermediate'
+
+    # MARTS → ANALYSIS dataset
+    marts:
+      +materialized: table
+      +dataset_type: analysis
+      +schema: 'marts'
+
+    # REPORTING → ANALYSIS dataset
+    reporting:
+      +materialized: table
+      +dataset_type: analysis
+      +schema: 'reporting'
+
+    # INTERFACE models (data products/contracts)
+    interface:
+      +materialized: table
+      +dataset_type: interface
+      +schema: 'products'
+
+    # EXTERNAL models (API, exports)
+    external:
+      +materialized: table
+      +dataset_type: external
+      +schema: 'exports'
+
+# Seeds go to TEST dataset
+seeds:
+  multi_source_analytics:
+    +dataset_type: test
+    +schema: 'seeds'
+
+# Snapshots go to INTERNAL dataset
+snapshots:
+  multi_source_analytics:
+    +dataset_type: internal
+    +schema: 'snapshots'

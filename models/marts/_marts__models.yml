@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: mart_executive_dashboard
+    description: |
+      Daily KPI metrics for executive dashboard combining:
+      - Finance: Revenue metrics
+      - CRM: Pipeline and conversion metrics
+      - Operations: Order metrics
+      - Marketing: Email campaign metrics
+
+      Includes 30-day rolling aggregates and YoY comparisons.
+    columns:
+      - name: report_date
+        description: "Date dimension"
+        tests:
+          - not_null
+      - name: gross_revenue
+        description: "Daily gross revenue"
+      - name: net_revenue
+        description: "Daily net revenue"
+      - name: win_rate
+        description: "Opportunity win rate"
+      - name: rolling_30d_revenue
+        description: "30-day rolling revenue total"
+      - name: _dbt_environment
+        description: "Environment identifier"

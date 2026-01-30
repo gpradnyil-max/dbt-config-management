@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_crm__accounts
+    description: "Staged Salesforce accounts"
+    columns:
+      - name: account_id
+        description: "Salesforce Account ID"
+        tests:
+          - unique
+          - not_null
+      - name: account_name
+        description: "Company name"
+      - name: account_type
+        description: "Account type classification"
+
+  - name: stg_crm__opportunities
+    description: "Staged Salesforce opportunities"
+    columns:
+      - name: opportunity_id
+        description: "Salesforce Opportunity ID"
+        tests:
+          - unique
+          - not_null
+      - name: account_id
+        description: "FK to accounts"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_crm__accounts')
+              field: account_id

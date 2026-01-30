@@ -1,0 +1,91 @@
+version: 2
+
+sources:
+  - name: datalake
+    description: "Central data lake with ingested raw data"
+    database: "{{ var('source_projects')['datalake_project'] }}"
+    schema: "{{ var('source_projects')['datalake_dataset'] }}"
+
+    freshness:
+      warn_after: {count: 2, period: hour}
+      error_after: {count: 6, period: hour}
+
+    loaded_at_field: _ingestion_timestamp
+
+    tables:
+      # Clickstream
+      - name: clickstream_events
+        description: "Raw clickstream event data"
+
+      - name: page_views
+        description: "Page view events"
+
+      - name: user_sessions
+        description: "Session-level data"
+
+      # Application Logs
+      - name: app_events
+        description: "Application event logs"
+
+      - name: error_logs
+        description: "Application error logs"
+
+      - name: api_requests
+        description: "API request logs"
+
+      # IoT / Sensor Data
+      - name: device_telemetry
+        description: "IoT device telemetry data"
+
+      - name: sensor_readings
+        description: "Sensor reading data"
+
+      # CDC Streams
+      - name: cdc_customers
+        description: "CDC stream for customers table"
+
+      - name: cdc_orders
+        description: "CDC stream for orders table"
+
+      - name: cdc_products
+        description: "CDC stream for products table"
+
+  - name: external
+    description: "Third-party and external data sources"
+    database: "{{ var('source_projects')['external_project'] }}"
+    schema: "{{ var('source_projects')['external_dataset'] }}"
+
+    tables:
+      # Market Data
+      - name: exchange_rates
+        description: "Daily currency exchange rates"
+
+      - name: market_indices
+        description: "Stock market indices"
+
+      - name: commodity_prices
+        description: "Commodity pricing data"
+
+      # Geographic Data
+      - name: postal_codes
+        description: "Postal/ZIP code reference"
+
+      - name: geo_regions
+        description: "Geographic region hierarchy"
+
+      - name: timezone_mapping
+        description: "Timezone reference data"
+
+      # Industry Data
+      - name: industry_benchmarks
+        description: "Industry benchmark metrics"
+
+      - name: competitor_data
+        description: "Competitor intelligence data"
+
+      # Enrichment
+      - name: company_firmographics
+        description: "Company firmographic data"
+
+      - name: contact_enrichment
+        description: "Contact enrichment data"

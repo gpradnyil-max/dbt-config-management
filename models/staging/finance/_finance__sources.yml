@@ -1,0 +1,98 @@
+version: 2
+
+sources:
+  - name: finance
+    description: "Finance system data from the Finance BigQuery project"
+    database: "{{ var('source_projects')['finance_project'] }}"
+    schema: "{{ var('source_projects')['finance_dataset'] }}"
+
+    freshness:
+      warn_after: {count: 12, period: hour}
+      error_after: {count: 24, period: hour}
+
+    loaded_at_field: _loaded_at
+
+    tables:
+      # General Ledger
+      - name: gl_accounts
+        description: "Chart of accounts master data"
+        columns:
+          - name: account_id
+            description: "Primary key"
+            tests:
+              - unique
+              - not_null
+
+      - name: gl_journal_entries
+        description: "General ledger journal entries"
+        columns:
+          - name: journal_entry_id
+            tests:
+              - unique
+              - not_null
+
+      - name: gl_journal_lines
+        description: "Journal entry line items"
+
+      - name: gl_periods
+        description: "Fiscal periods and calendar mapping"
+
+      - name: gl_balances
+        description: "Account balance snapshots"
+
+      # Accounts Payable
+      - name: ap_vendors
+        description: "Vendor master data"
+        columns:
+          - name: vendor_id
+            tests:
+              - unique
+              - not_null
+
+      - name: ap_invoices
+        description: "Vendor invoices"
+
+      - name: ap_invoice_lines
+        description: "Invoice line items"
+
+      - name: ap_payments
+        description: "Payment transactions"
+
+      - name: ap_payment_terms
+        description: "Payment terms master"
+
+      # Accounts Receivable
+      - name: ar_customers
+        description: "Customer master data for AR"
+
+      - name: ar_invoices
+        description: "Customer invoices"
+
+      - name: ar_invoice_lines
+        description: "Customer invoice line items"
+
+      - name: ar_receipts
+        description: "Customer payment receipts"
+
+      - name: ar_aging
+        description: "AR aging snapshot"
+
+      # Fixed Assets
+      - name: fa_assets
+        description: "Fixed asset master"
+
+      - name: fa_depreciation
+        description: "Depreciation schedules"
+
+      - name: fa_transactions
+        description: "Asset transactions (acquisitions, disposals)"
+
+      # Budgeting
+      - name: budget_headers
+        description: "Budget definitions"
+
+      - name: budget_lines
+        description: "Budget line items by account/period"
+
+      - name: budget_versions
+        description: "Budget version control"

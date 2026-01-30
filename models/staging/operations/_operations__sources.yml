@@ -1,0 +1,78 @@
+version: 2
+
+sources:
+  - name: operations
+    description: "Operational systems data"
+    database: "{{ var('source_projects')['operations_project'] }}"
+    schema: "{{ var('source_projects')['operations_dataset'] }}"
+
+    freshness:
+      warn_after: {count: 1, period: hour}
+      error_after: {count: 4, period: hour}
+
+    loaded_at_field: updated_at
+
+    tables:
+      # Order Management
+      - name: orders
+        description: "Customer orders"
+        columns:
+          - name: order_id
+            tests:
+              - unique
+              - not_null
+
+      - name: order_lines
+        description: "Order line items"
+
+      - name: order_status_history
+        description: "Order status changes"
+
+      # Inventory
+      - name: products
+        description: "Product master"
+
+      - name: inventory_levels
+        description: "Current inventory by location"
+
+      - name: inventory_transactions
+        description: "Inventory movements"
+
+      - name: warehouses
+        description: "Warehouse/location master"
+
+      # Fulfillment
+      - name: shipments
+        description: "Shipment records"
+
+      - name: shipment_lines
+        description: "Shipment line items"
+
+      - name: carriers
+        description: "Shipping carrier master"
+
+      - name: tracking_events
+        description: "Shipment tracking events"
+
+      # Returns
+      - name: returns
+        description: "Return authorizations"
+
+      - name: return_lines
+        description: "Return line items"
+
+      - name: refunds
+        description: "Refund transactions"
+
+      # Suppliers
+      - name: suppliers
+        description: "Supplier master"
+
+      - name: purchase_orders
+        description: "Purchase orders"
+
+      - name: po_lines
+        description: "PO line items"
+
+      - name: supplier_performance
+        description: "Supplier metrics"

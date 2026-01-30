@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_finance__gl_accounts
+    description: "Staged general ledger chart of accounts"
+    columns:
+      - name: account_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+      - name: account_code
+        description: "Account code for reporting"
+      - name: account_type
+        description: "Account classification (Asset, Liability, Equity, Revenue, Expense)"
+      - name: _dbt_environment
+        description: "Environment this model was built in"
+
+  - name: stg_finance__transactions
+    description: "Staged GL journal entries with line details"
+    columns:
+      - name: journal_entry_id
+        description: "Journal entry identifier"
+        tests:
+          - not_null
+      - name: transaction_date
+        description: "Date of the transaction"
+      - name: account_id
+        description: "FK to gl_accounts"

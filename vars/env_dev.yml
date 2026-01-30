@@ -1,0 +1,28 @@
+# Environment Variables: Development Environments
+# ================================================
+# Use with: dbt run --target dev1 --vars "$(cat vars/env_dev.yml)"
+#
+# MULTI-DATASET CONFIGURATION
+# Each environment has 5 datasets:
+#   - {env}_internal   → Staging, Intermediate models
+#   - {env}_interface  → Data products, Event streams
+#   - {env}_analysis   → Marts, Reporting
+#   - {env}_test       → Testing, Seeds
+#   - {env}_external   → API exports, External BI
+
+# Default environment
+env: dev1
+
+# Feature flags for development
+enable_debug_columns: true
+enable_row_counts: true
+sample_data_only: false
+
+# Development-specific settings
+dev_settings:
+  # Limit data for faster iteration
+  max_rows_per_model: null  # No limit in dev by default
+  enable_data_profiling: true
+
+# No source project overrides in dev (uses defaults)
+# source_project_overrides: {}

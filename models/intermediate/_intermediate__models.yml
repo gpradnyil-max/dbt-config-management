@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_customer_360
+    description: |
+      Unified customer view combining data from multiple source systems:
+      - CRM (Salesforce) for account details
+      - Finance (AR) for billing/credit info
+      - Operations for order history
+      - Marketing for engagement metrics
+      - Support for case history
+    columns:
+      - name: account_id
+        description: "Primary key - maps to CRM account"
+        tests:
+          - unique
+          - not_null
+      - name: customer_tier
+        description: "Calculated tier based on LTV: Enterprise, Mid-Market, SMB, Starter"
+      - name: health_score
+        description: "Customer health score 0-100"
+
+  - name: int_revenue_by_source
+    description: |
+      Revenue attribution combining Finance GL data with
+      CRM opportunities, Marketing campaigns, and Operations orders.
+    columns:
+      - name: revenue_period
+        description: "YYYY-MM format period"
+      - name: revenue_source
+        description: "Attribution source (lead source or sales channel)"
+      - name: total_revenue
+        description: "Sum of revenue for this grouping"

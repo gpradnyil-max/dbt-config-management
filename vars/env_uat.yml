@@ -1,0 +1,30 @@
+# Environment Variables: UAT Environments
+# =========================================
+# Use with: dbt run --target uat1 --vars "$(cat vars/env_uat.yml)"
+#
+# MULTI-DATASET CONFIGURATION
+# Each environment has 5 datasets:
+#   - {env}_internal   → Staging, Intermediate models
+#   - {env}_interface  → Data products, Event streams
+#   - {env}_analysis   → Marts, Reporting
+#   - {env}_test       → Testing, Seeds
+#   - {env}_external   → API exports, External BI
+
+# Default UAT environment
+env: uat1
+
+# Feature flags for UAT
+enable_debug_columns: true
+enable_row_counts: true
+sample_data_only: false
+
+# UAT-specific settings
+uat_settings:
+  enable_data_profiling: true
+  enable_data_quality_checks: true
+
+# Source project overrides for UAT
+# UAT typically points to UAT-specific or production-like sources
+source_project_overrides:
+  finance_project: mycompany-finance-uat
+  crm_project: mycompany-crm-uat

@@ -1,0 +1,147 @@
+# profiles.yml - BigQuery connection profiles for all environments
+# Place this file in ~/.dbt/profiles.yml or use DBT_PROFILES_DIR
+#
+# MULTI-DATASET CONFIGURATION
+# ============================
+# Each environment has 5 datasets:
+#   - {env}_internal   (staging, intermediate)
+#   - {env}_interface  (data products, contracts)
+#   - {env}_analysis   (marts, reporting)
+#   - {env}_test       (testing, seeds)
+#   - {env}_external   (API exports, external consumption)
+#
+# The default dataset in profiles is the INTERNAL dataset.
+# Models route to appropriate datasets via the generate_schema_name macro.
+
+multi_source_analytics:
+  target: dev1  # Default target
+
+  outputs:
+    # ============================================================
+    # DEVELOPMENT ENVIRONMENTS
+    # ============================================================
+    dev1:
+      type: bigquery
+      method: oauth
+      project: mycompany-dev-001
+      dataset: dev1_internal          # Default dataset (INTERNAL)
+      threads: 4
+      timeout_seconds: 300
+      location: US
+      priority: interactive
+      retries: 1
+
+    dev2:
+      type: bigquery
+      method: oauth
+      project: mycompany-dev-002
+      dataset: dev2_internal          # Default dataset (INTERNAL)
+      threads: 4
+      timeout_seconds: 300
+      location: US
+      priority: interactive
+      retries: 1
+
+    dev3:
+      type: bigquery
+      method: oauth
+      project: mycompany-dev-003
+      dataset: dev3_internal          # Default dataset (INTERNAL)
+      threads: 4
+      timeout_seconds: 300
+      location: US
+      priority: interactive
+      retries: 1
+
+    # ============================================================
+    # UAT ENVIRONMENTS
+    # ============================================================
+    uat1:
+      type: bigquery
+      method: service_account
+      project: mycompany-uat-001
+      dataset: uat1_internal          # Default dataset (INTERNAL)
+      threads: 8
+      timeout_seconds: 600
+      location: US
+      priority: interactive
+      retries: 2
+      keyfile: "{{ env_var('DBT_UAT_KEYFILE') }}"
+
+    uat2:
+      type: bigquery
+      method: service_account
+      project: mycompany-uat-002
+      dataset: uat2_internal          # Default dataset (INTERNAL)
+      threads: 8
+      timeout_seconds: 600
+      location: US
+      priority: interactive
+      retries: 2
+      keyfile: "{{ env_var('DBT_UAT_KEYFILE') }}"
+
+    uat3:
+      type: bigquery
+      method: service_account
+      project: mycompany-uat-003
+      dataset: uat3_internal          # Default dataset (INTERNAL)
+      threads: 8
+      timeout_seconds: 600
+      location: US
+      priority: interactive
+      retries: 2
+      keyfile: "{{ env_var('DBT_UAT_KEYFILE') }}"
+
+    # ============================================================
+    # CONTINUOUS DEVELOPMENT ENVIRONMENTS
+    # ============================================================
+    cdev1:
+      type: bigquery
+      method: service_account
+      project: mycompany-cdev-001
+      dataset: cdev1_internal         # Default dataset (INTERNAL)
+      threads: 4
+      timeout_seconds: 300
+      location: US
+      priority: interactive
+      retries: 1
+      keyfile: "{{ env_var('DBT_CDEV_KEYFILE') }}"
+
+    cdev2:
+      type: bigquery
+      method: service_account
+      project: mycompany-cdev-002
+      dataset: cdev2_internal         # Default dataset (INTERNAL)
+      threads: 4
+      timeout_seconds: 300
+      location: US
+      priority: interactive
+      retries: 1
+      keyfile: "{{ env_var('DBT_CDEV_KEYFILE') }}"
+
+    cdev3:
+      type: bigquery
+      method: service_account
+      project: mycompany-cdev-003
+      dataset: cdev3_internal         # Default dataset (INTERNAL)
+      threads: 4
+      timeout_seconds: 300
+      location: US
+      priority: interactive
+      retries: 1
+      keyfile: "{{ env_var('DBT_CDEV_KEYFILE') }}"
+
+    # ============================================================
+    # PRODUCTION ENVIRONMENT
+    # ============================================================
+    prod:
+      type: bigquery
+      method: service_account
+      project: mycompany-prod-001
+      dataset: prod_internal          # Default dataset (INTERNAL)
+      threads: 16
+      timeout_seconds: 900
+      location: US
+      priority: batch
+      retries: 3
+      keyfile: "{{ env_var('DBT_PROD_KEYFILE') }}"

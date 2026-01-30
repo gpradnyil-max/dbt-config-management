@@ -1,0 +1,78 @@
+version: 2
+
+sources:
+  - name: marketing
+    description: "Marketing platform data aggregated in BigQuery"
+    database: "{{ var('source_projects')['marketing_project'] }}"
+    schema: "{{ var('source_projects')['marketing_dataset'] }}"
+
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+
+    loaded_at_field: _etl_loaded_at
+
+    tables:
+      # Campaign Management
+      - name: campaigns
+        description: "Marketing campaigns master"
+        columns:
+          - name: campaign_id
+            tests:
+              - unique
+              - not_null
+
+      - name: campaign_members
+        description: "Campaign membership/responses"
+
+      - name: campaign_costs
+        description: "Campaign spend by channel"
+
+      # Email Marketing
+      - name: email_sends
+        description: "Email send events"
+
+      - name: email_opens
+        description: "Email open events"
+
+      - name: email_clicks
+        description: "Email click events"
+
+      - name: email_bounces
+        description: "Email bounce events"
+
+      - name: email_unsubscribes
+        description: "Unsubscribe events"
+
+      # Digital Advertising
+      - name: ad_accounts
+        description: "Advertising accounts (Google, Meta, etc.)"
+
+      - name: ad_campaigns
+        description: "Ad campaigns"
+
+      - name: ad_groups
+        description: "Ad groups/ad sets"
+
+      - name: ad_creatives
+        description: "Ad creative assets"
+
+      - name: ad_performance_daily
+        description: "Daily ad performance metrics"
+
+      # Web Analytics
+      - name: ga4_events
+        description: "Google Analytics 4 events"
+
+      - name: ga4_sessions
+        description: "GA4 session data"
+
+      - name: ga4_conversions
+        description: "GA4 conversion events"
+
+      # Attribution
+      - name: attribution_touchpoints
+        description: "Marketing touchpoint data"
+
+      - name: attribution_paths
+        description: "Customer journey paths"

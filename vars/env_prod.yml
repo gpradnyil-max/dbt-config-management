@@ -1,0 +1,33 @@
+# Environment Variables: Production Environment
+# ==============================================
+# Use with: dbt run --target prod --vars "$(cat vars/env_prod.yml)"
+#
+# MULTI-DATASET CONFIGURATION
+# Production has 5 datasets:
+#   - prod_internal   → Staging, Intermediate models
+#   - prod_interface  → Data products, Event streams
+#   - prod_analysis   → Marts, Reporting
+#   - prod_test       → Testing, Seeds
+#   - prod_external   → API exports, External BI
+
+env: prod
+
+# Feature flags for production
+enable_debug_columns: false   # Disable debug in prod
+enable_row_counts: false      # Disable row counts in prod
+sample_data_only: false
+
+# Production-specific settings
+prod_settings:
+  enable_data_profiling: false
+  enable_data_quality_checks: true
+  strict_mode: true
+
+# Source project overrides for Production
+source_project_overrides:
+  finance_project: mycompany-finance-prod
+  crm_project: mycompany-crm-prod
+  marketing_project: mycompany-marketing-prod
+  operations_project: mycompany-ops-prod
+  datalake_project: mycompany-datalake-prod
+  external_project: mycompany-external-prod

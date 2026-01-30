@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: int_customer_data_product
+    description: |
+      **DATA PRODUCT: Customer Profile**
+
+      Standardized customer data product for downstream consumers.
+      This model follows a versioned contract and is exposed via the INTERFACE dataset.
+
+      **Contract Version**: 1.0
+      **Owner**: Data Platform Team
+      **Consumers**: Marketing, Sales, Support
+
+      **Dataset Routing**: `{env}_interface` (e.g., dev2_interface, prod_interface)
+
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier"
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_name
+        description: "Customer/Company name"
+
+      - name: lifetime_value_usd
+        description: "Total lifetime value in USD"
+
+      - name: engagement_score
+        description: "Customer engagement score (0-100)"
+
+      - name: _product_version
+        description: "Data product contract version"
+
+  - name: int_order_events_stream
+    description: |
+      **EVENT STREAM: Order Lifecycle Events**
+
+      Standardized event stream for order lifecycle events.
+      Consumed by real-time processing systems.
+
+      **Dataset Routing**: `{env}_interface`
+
+    columns:
+      - name: event_id
+        description: "Unique event identifier"
+        tests:
+          - unique
+          - not_null
+
+      - name: event_type
+        description: "Type of order event"
+        tests:
+          - not_null
+
+      - name: entity_id
+        description: "Order ID this event relates to"

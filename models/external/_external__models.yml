@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: ext_api_customers
+    description: |
+      **EXTERNAL: Customer API Export**
+
+      Customer data formatted for external API consumption.
+      Used by partner integrations and external systems.
+
+      **Dataset Routing**: `{env}_external` (e.g., prod_external)
+      **API Endpoint**: /api/v1/customers
+      **Access Level**: Partner
+
+    columns:
+      - name: id
+        description: "Customer ID for API"
+        tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: "Customer name"
+
+      - name: is_active
+        description: "Active customer flag"
+
+  - name: ext_analytics_export
+    description: |
+      **EXTERNAL: Analytics Export for BI Tools**
+
+      Flattened, denormalized export optimized for external BI tools.
+
+      **Dataset Routing**: `{env}_external`
+      **Consumers**: Looker, Tableau, Power BI
+
+    columns:
+      - name: report_date
+        description: "Report date"
+        tests:
+          - not_null
+
+      - name: source_environment
+        description: "Source environment that generated this export"

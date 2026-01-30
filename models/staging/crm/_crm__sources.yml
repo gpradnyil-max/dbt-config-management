@@ -1,0 +1,91 @@
+version: 2
+
+sources:
+  - name: crm
+    description: "Salesforce CRM data replicated to BigQuery"
+    database: "{{ var('source_projects')['crm_project'] }}"
+    schema: "{{ var('source_projects')['crm_dataset'] }}"
+
+    freshness:
+      warn_after: {count: 6, period: hour}
+      error_after: {count: 12, period: hour}
+
+    loaded_at_field: _fivetran_synced
+
+    tables:
+      # Core Objects
+      - name: accounts
+        description: "Salesforce Account object"
+        columns:
+          - name: id
+            description: "Salesforce ID"
+            tests:
+              - unique
+              - not_null
+
+      - name: contacts
+        description: "Salesforce Contact object"
+        columns:
+          - name: id
+            tests:
+              - unique
+              - not_null
+
+      - name: leads
+        description: "Salesforce Lead object"
+
+      - name: opportunities
+        description: "Salesforce Opportunity object"
+
+      - name: opportunity_line_items
+        description: "Opportunity products/line items"
+
+      - name: opportunity_stages
+        description: "Opportunity stage history"
+
+      # Activities
+      - name: tasks
+        description: "Salesforce Task object"
+
+      - name: events
+        description: "Salesforce Event object"
+
+      - name: activity_history
+        description: "Combined activity history"
+
+      # Products & Pricing
+      - name: products
+        description: "Product catalog"
+
+      - name: pricebook_entries
+        description: "Price book entries"
+
+      - name: quotes
+        description: "Sales quotes"
+
+      - name: quote_line_items
+        description: "Quote line items"
+
+      # Cases & Support
+      - name: cases
+        description: "Support cases"
+
+      - name: case_comments
+        description: "Case comment history"
+
+      # Users & Teams
+      - name: users
+        description: "Salesforce users"
+
+      - name: user_roles
+        description: "User role hierarchy"
+
+      - name: teams
+        description: "Account/Opportunity teams"
+
+      # Custom Objects
+      - name: custom_subscriptions__c
+        description: "Custom subscription tracking object"
+
+      - name: custom_usage_metrics__c
+        description: "Custom usage metrics object"
